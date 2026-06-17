@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
+// import { Inter, Playfair_Display } from "next/font/google";
 import { KEYWORDS, SITE_URL } from "@/lib/constants";
 import { WhatsAppChat } from "@/components/WhatsAppChat";
 import { FAQ_ITEMS } from "@/lib/faq";
@@ -11,18 +12,30 @@ import {
 } from "@/lib/structured-data";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-  display: "swap",
+// const inter = Inter({
+//   subsets: ["latin"],
+//   variable: "--font-geist-sans",
+//   display: "swap",
+// });
+
+// const playfair = Playfair_Display({
+//   subsets: ["latin"],
+//   weight: ["600", "700", "800"],
+//   variable: "--font-display",
+//   display: "swap",
+// });
+
+const inter = localFont({
+  src: "../../public/fonts/Inter-Regular.ttf",
+  variable: "--font-inter",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
-  display: "swap",
+const playfair = localFont({
+  src: "../../public/fonts/PlayfairDisplay-Regular.ttf",
+  variable: "--font-playfair",
 });
+
+
 
 export const viewport: Viewport = {
   themeColor: "#0F172A",
@@ -81,7 +94,7 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   icons: {
-    icon: "/logo.jpg",
+    icon: "/brand/logo.jpg",
   },
   category: "Business",
 };
