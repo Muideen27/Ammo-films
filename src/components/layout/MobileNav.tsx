@@ -56,14 +56,22 @@ export function MobileNav({ open, onClose, activeId }: MobileNavProps) {
                 <X className="h-6 w-6" />
               </button>
             </div>
-            <ul className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
-              {NAV_ITEMS.map((item, i) => (
-                <motion.li
-                  key={item.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i }}
-                >
+            <ul className="flex-1 overflow-y-auto px-4 py-6">
+                {NAV_ITEMS.map((item, i) => (
+                  <motion.li
+                    key={item.id}
+                      className={cn(
+                        // apply a single bottom margin: larger after Gallery, otherwise standard between items
+                        item.id === "gallery"
+                          ? "mb-8"
+                          : i < NAV_ITEMS.length - 1
+                          ? "mb-2"
+                          : ""
+                      )}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 * i }}
+                  >
                   {item.id === "gallery" || item.id === "apply" ? (
                     <Link
                       href={getNavHref(item.id)}

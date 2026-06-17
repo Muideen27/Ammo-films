@@ -3,10 +3,10 @@
 import { NAV_ITEMS } from "@/lib/constants";
 import { cn, getNavHref, scrollToSection } from "@/lib/utils";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
+import { Hamburger } from "./Hamburger";
 import Link from "next/link";
 
 export function Header() {
@@ -89,15 +89,7 @@ export function Header() {
             </Link>
           </nav>
 
-          <button
-            type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden touch-manipulation focus-visible:ring-2 focus-visible:ring-accent"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
-          >
-            <Menu className="h-6 w-6" />
-          </button>
+          <Hamburger open={menuOpen} onClick={() => setMenuOpen(true)} />
         </div>
       </header>
 
