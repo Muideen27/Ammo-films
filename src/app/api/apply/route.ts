@@ -24,6 +24,7 @@ export async function POST(request: Request) {
 
       full_name: application.fullName,
       age: application.age,
+      country: application.country,
       city: application.city,
       state: application.state,
       phone: application.phone,
@@ -41,14 +42,6 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
-
-    console.info("[Ammofilms Application] Application saved successfully.", {
-      email: application.email,
-      name: application.fullName,
-      city: application.city,
-      state: application.state,
-      submittedAt: new Date().toISOString(),
-    });
 
     return NextResponse.json(
       {

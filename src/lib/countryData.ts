@@ -19,10 +19,22 @@ const AFRICAN_COUNTRY_CODES = [
   "SL", "SO", "ZA", "SS", "SD", "TZ", "TG", "TN", "UG", "ZM", "ZW"
 ];
 
+const COUNTRY_NAME_OVERRIDES: Record<string, string> = {
+  "Congo, Republic of the (Brazzaville)": "Republic of the Congo (Brazzaville)",
+  "Congo, the Democratic Republic of the (Kinshasa)": "Democratic Republic of the Congo (Kinshasa)",
+  "Côte d'Ivoire, Republic of": "Republic of Côte d'Ivoire",
+  "Gambia, The": "The Gambia",
+  "Tanzania, United Republic of": "United Republic of Tanzania",
+};
+
+const normalizeCountryName = (countryName: string): string => {
+  return COUNTRY_NAME_OVERRIDES[countryName] ?? countryName;
+};
+
 export const getAfricanCountries = (): Country[] => {
   const africanCountries = allCountries
     .map(([countryName, countryShortCode, regions]) => ({
-      countryName,
+      countryName: normalizeCountryName(countryName),
       countryShortCode,
       regions: regions.map(([name, shortCode]) => ({ name, shortCode })),
     }))
