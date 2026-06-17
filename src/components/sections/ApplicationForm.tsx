@@ -205,7 +205,7 @@ export function ApplicationForm() {
 
         <div className="mt-14 grid gap-12 lg:grid-cols-5">
           <div className="hidden lg:block lg:col-span-2">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-luxury sticky top-28">
+            <div className="sticky top-28 overflow-hidden rounded-3xl shadow-luxury lg:aspect-[3/4]">
               <Image
                 src={IMAGES.application}
                 alt="Professional creator preparing for an international streaming career"
@@ -443,3 +443,4 @@ export function ApplicationForm() {
     </section>
   );
 }
+
