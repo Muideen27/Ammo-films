@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { AnimateIn } from "@/components/ui/AnimateIn";
 import { PageShell } from "@/components/PageShell";
 import { Footer } from "@/components/layout/Footer";
+import { Logo } from "@/components/layout/Logo";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 
 export const revalidate = 300;
@@ -61,6 +62,9 @@ export default async function GalleryPage() {
           />
         </div>
         <div className="absolute inset-0 bg-black opacity-50 z-10"></div>
+        <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <Logo />
+        </div>
         <AnimateIn className="relative z-20 text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-4">
             Ammofilms Gallery
