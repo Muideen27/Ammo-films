@@ -30,10 +30,10 @@ const inter = localFont({
   variable: "--font-inter",
 });
 
-const playfair = localFont({
-  src: "../../public/fonts/PlayfairDisplay-Regular.ttf",
-  variable: "--font-playfair",
-});
+// const playfair = localFont({
+//   src: "../../public/fonts/PlayfairDisplay-Regular.ttf",
+//   variable: "--font-playfair",
+// });
 
 
 
@@ -112,7 +112,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={inter.variable}>
       <head>
         {structuredData.map((schema, i) => (
           <script
