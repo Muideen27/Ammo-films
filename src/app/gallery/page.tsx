@@ -62,9 +62,11 @@ export default async function GalleryPage() {
           />
         </div>
         <div className="absolute inset-0 bg-black opacity-50 z-10"></div>
-        <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Logo />
-        </div>
+        <header className="fixed inset-x-0 top-0 z-50">
+          <div className="mx-auto flex max-w-7xl items-center px-4 py-4 sm:px-6 lg:px-8">
+            <Logo />
+          </div>
+        </header>
         <AnimateIn className="relative z-20 text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-4">
             Ammofilms Gallery
